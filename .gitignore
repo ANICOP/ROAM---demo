@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/output/
+.ruff_cache/
+CLAUDE.local.md
+.claude/settings.local.json
