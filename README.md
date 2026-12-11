@@ -76,9 +76,9 @@ inputs = RoamInputs(
     wind_generation=[150.0, 60.0, 200.0],
     ppa_capacity_mw=100,
 )
-result = solve(inputs)              # uses HiGHS (appsi_highs) by default
+result = solve(inputs)  # uses HiGHS (appsi_highs) by default
 print(result["net_revenue"])
-print(result["hourly"][0])          # one dict per hour
+print(result["hourly"][0])  # one dict per hour
 ```
 
 To inspect the model without solving it, call `build_model(inputs)` and then `model.pprint()`.

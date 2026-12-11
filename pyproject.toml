@@ -1,0 +1,16 @@
+[project]
+name = "roam"
+version = "0.1.0"
+description = "ROAM: Revenue Optimisation and Asset Modelling (Pyomo LP)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -56,8 +56,9 @@ def build_model(inputs: RoamInputs) -> ConcreteModel:
     # Wind balance: every available MW is sent to the PPA, exported or curtailed.
     m.wind_balance = Constraint(
         m.T,
-        rule=lambda m, t: m.wind_to_ppa[t] + m.spot_export[t] + m.curtail[t]
-        == inputs.wind_generation[t],
+        rule=lambda m, t: (
+            m.wind_to_ppa[t] + m.spot_export[t] + m.curtail[t] == inputs.wind_generation[t]
+        ),
     )
     # PPA balance: the contracted volume is met from wind plus spot purchases.
     m.ppa_balance = Constraint(
@@ -82,7 +83,9 @@ def solve(inputs: RoamInputs, solver_name: str = "appsi_highs") -> dict:
     m = build_model(inputs)
     result = SolverFactory(solver_name).solve(m)
     if not check_optimal_termination(result):
-        raise RuntimeError(f"Solver did not reach an optimal solution: {result.solver.termination_condition}")
+        raise RuntimeError(
+            f"Solver did not reach an optimal solution: {result.solver.termination_condition}"
+        )
 
     hourly = [
         {
