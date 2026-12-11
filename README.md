@@ -1,8 +1,10 @@
 # ROAM
 
-ROAM is a linear programming model built with [Pyomo](https://www.pyomo.org/) and solved with [HiGHS](https://highs.dev/).
+**ROAM** (Revenue Optimisation and Asset Modelling) is a linear programming model built with [Pyomo](https://www.pyomo.org/) and solved with [HiGHS](https://highs.dev/).
 
 The first version optimises how a wind farm meets a fixed-volume PPA hour by hour. In each hour the model chooses how much wind goes to the PPA, how much shortfall is bought on the spot market, how much surplus is exported and how much is curtailed. The goal is to maximise net revenue.
+
+Later versions will add energy storage and energy conversion. See [docs/VISION.md](docs/VISION.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Quick start
 
@@ -15,6 +17,7 @@ pip install -r requirements.txt
 
 python -m roam      # solve a four-hour demo case
 pytest              # run the tests
+ruff check .        # lint
 ```
 
 The demo prints net revenue (13,575.00 EUR) and the hourly dispatch.
@@ -29,8 +32,12 @@ ROAM/
 │   └── model.py        # the Pyomo model
 ├── tests/
 │   └── test_model.py   # small cases whose optimum can be checked by hand
+├── docs/              # vision, roadmap, ADRs, specs, plans
+├── .claude/           # Claude Code settings, hook, subagents
+├── CLAUDE.md          # briefing for Claude Code
+├── CHANGELOG.md
+├── pyproject.toml     # project metadata, pytest and ruff config
 ├── requirements.txt
-├── pytest.ini
 └── README.md
 ```
 
@@ -91,8 +98,15 @@ To inspect the model without solving it, call `build_model(inputs)` and then `mo
 
 `pytest` runs `tests/test_model.py`. Each test uses one or a few hours, so you can check the expected optimum by hand. When you add a constraint or change the objective, add a small test of the same kind.
 
-## Next steps
+## Development
 
-- Load hourly price and generation curves from CSV (for example the DK1 price and yield curves in `Python projects/Pyomo Project/Input`)
-- Add storage, such as a BESS, with state-of-charge constraints across hours
-- Write results to Excel or CSV for reporting
+ROAM is developed with Claude Code. [CLAUDE.md](CLAUDE.md) holds the commands, conventions and working loop:
+
+1. Pick an item from [docs/ROADMAP.md](docs/ROADMAP.md).
+2. Write a spec in `docs/specs/` and a plan in `docs/plans/`.
+3. Implement; `pytest` and `ruff check .` must pass.
+4. Update [CHANGELOG.md](CHANGELOG.md) and tick the roadmap item.
+
+Design decisions are recorded in [docs/adr/](docs/adr/).
+
+For M1 (data I/O), the DK1 price and yield curves in `Python projects/Pyomo Project/Input` are a candidate data source.
